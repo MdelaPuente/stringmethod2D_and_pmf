@@ -393,7 +393,7 @@ class freestring2D:
         # Integrated pmf along the mep
         PMF = np.zeros( N_nodes )
 
-        ### where the magic happens:
+        # Build orthogonal partition function at each node
         for inode in range(N_nodes):
             # fill the F_grid for this node
             for i,gamma in enumerate(np.linspace(-Gamma, Gamma, 2*n_perp)):
