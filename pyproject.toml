@@ -1,0 +1,18 @@
+# pyproject.toml
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "freestring"
+version = "0.1.0"
+description = "Implementation of string method to compute the minimum energy path and potential of mean force between two points in a 2D (free) energy surface."
+authors = [
+    {name = "Miguel de la Puente"}
+]
+readme = "README.md"
+requires-python = ">=3.8"
+
+[tool.setuptools]
+packages = ["freestring"]
