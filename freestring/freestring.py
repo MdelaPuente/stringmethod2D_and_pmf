@@ -150,8 +150,14 @@ class freestring2D:
         # Interpolate the gradients and surface once and for all:
         self.interp_grad_x = LinearNDInterpolator(self.grid, self.gradX.ravel())
         self.interp_grad_y = LinearNDInterpolator(self.grid, self.gradY.ravel())
-        # Transpose V since RectBivariateSpline expects (nx,ny) format!
-        self.interp_V = RectBivariateSpline( self.x, self.y, self.V.T )
+        if self.indexing == "xy":
+            # Transpose V since RectBivariateSpline expects (nx,ny) format!
+            self.interp_V = RectBivariateSpline( self.x, self.y, self.V.T )
+        elif self.indexing == "ij":
+            self.interp_V = RectBivariateSpline( self.x, self.y, self.V )
+        else:
+            raise ValueError("Indexing method not recognized.")
+            
         
         # String method variables and PMF
         self.string_traj = []
@@ -177,7 +183,7 @@ class freestring2D:
         semiflexible_end=False
     ):
         """
-        Computes the minimum free energy path. The points `begin`
+        Computes the minimum (free) energy path. The points `begin`
         and `end` and the midpoints passed through `mid` are used to generate
         an initial guess (a k-order spline which interpolates through all the points).
         If no midpoints are defined, then the initial guess is a line connecting `begin`
